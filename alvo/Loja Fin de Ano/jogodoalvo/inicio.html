@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Mira Simples</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <div id="game-container">
+        <div id="info-bar">
+            Pontos: <span id="score">0</span> | Penalidades: <span id="penalty">0</span> | Tempo: <span id="timer">30</span>s
+        </div>
+
+        <div id="game-area">
+        </div>
+
+        <div id="message">
+            <h2>Configurar Jogo</h2>
+            
+            <p>1. Escolha o Modo de Jogo:</p>
+            <select id="mode-select">
+                <option value="static">Alvo Parado</option>
+                <option value="moving">Alvo em Movimento</option>
+            </select>
+            
+            <p>2. Escolha a Dificuldade:</p>
+            <select id="difficulty-select">
+                <option value="easy">Fácil (Alvo Grande)</option>
+                <option value="medium">Médio (Alvo Padrão)</option>
+                <option value="hard">Difícil (Alvo Pequeno)</option>
+            </select>
+
+            <p>3. Escolha a Cor do Alvo (Bolinha):</p>
+            <select id="color-select">
+                <option value="red">Vermelho</option>
+                <option value="blue">Azul</option>
+                <option value="green">Verde</option>
+                <option value="yellow">Amarelo</option>
+            </select>
+
+            <button id="start-button">Iniciar Jogo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script> 
+</body>
+</html>

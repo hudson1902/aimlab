@@ -1,0 +1,151 @@
+/* ======================================= */
+/* 1. ESTILO BASE E FUNDO (DARK/MODERNO) */
+/* ======================================= */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: radial-gradient(circle at top left, #1a1a2e 0%, #0a0a1a 100%); 
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f0f0f0; 
+    transition: background 0.3s ease;
+}
+
+#game-container {
+    padding: 25px; 
+    background-color: #2c2c47; 
+    border-radius: 20px; 
+    width: fit-content;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(5px);
+    border: none;
+}
+
+/* ======================================= */
+/* 2. INFORMAÇÕES (HUD) */
+/* ======================================= */
+#info-bar {
+    font-size: 1.5em; 
+    margin-bottom: 20px;
+    padding: 12px 20px;
+    background-color: #1f1f3a; 
+    border-radius: 12px;
+    font-weight: 700;
+    font-family: 'Orbitron', monospace;
+    box-shadow: inset 0 0 8px rgba(0, 188, 212, 0.3); 
+    border: 1px solid rgba(0, 188, 212, 0.2);
+    display: flex;
+    justify-content: space-around; 
+}
+
+#info-bar > span {
+    display: inline-block;
+    padding: 0 5px;
+}
+
+#score, #penalty, #timer {
+    color: #00bcd4; 
+    text-shadow: 0 0 5px #00bcd4;
+    transition: color 0.1s;
+}
+
+/* ======================================= */
+/* 3. ÁREA DE JOGO */
+/* ======================================= */
+#game-area {
+    width: 600px;
+    height: 400px;
+    background-color: #121223; 
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair; 
+    border-radius: 15px; 
+    border: 3px solid #3c3c5c; 
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5); 
+}
+
+/* Efeito visual de penalidade */
+#game-area.penalty-flash {
+    background-color: #ff3333; 
+    transition: background-color 0.05s linear;
+}
+
+/* ======================================= */
+/* 4. ALVO (TARGET) - APENAS CÍRCULO (BOLINHA) */
+/* ======================================= */
+.target {
+    position: absolute;
+    cursor: crosshair; 
+    border-radius: 50%; /* Essencial para ser uma bolinha */
+    transform: scale(1);
+    transition: transform 0.05s ease-out, box-shadow 0.1s ease; 
+}
+
+/* Efeito de clique */
+.target:active {
+    transform: scale(0.8); 
+    box-shadow: 0 0 3px rgba(255, 255, 255, 0.5); 
+}
+
+/* --- ESTILOS DE COR (CÍRCULO) --- */
+
+.target.color-red {
+    background: radial-gradient(circle, #ffaaaa 10%, #cc0000 60%);
+    box-shadow: 0 0 18px #ff3333; 
+    border: 3px solid #cc0000;
+}
+.target.color-blue {
+    background: radial-gradient(circle, #aaffff 10%, #0066cc 60%);
+    box-shadow: 0 0 18px #0099ff; 
+    border: 3px solid #0055aa;
+}
+.target.color-green {
+    background: radial-gradient(circle, #ccffcc 10%, #00aa00 60%);
+    box-shadow: 0 0 18px #33ff33; 
+    border: 3px solid #009900;
+}
+.target.color-yellow {
+    background: radial-gradient(circle, #ffffcc 10%, #ffcc00 60%);
+    box-shadow: 0 0 18px #ffee00; 
+    border: 3px solid #ff9900;
+}
+
+/* ======================================= */
+/* 5. MENU/MENSAGEM */
+/* ======================================= */
+
+#message {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(44, 44, 71, 0.98); 
+    backdrop-filter: blur(10px); display: flex; flex-direction: column;
+    justify-content: center; align-items: center; padding: 20px;
+    box-sizing: border-box; border-radius: 15px; z-index: 20; 
+}
+#message h2 { color: #00bcd4; font-size: 3em; margin-bottom: 10px; text-shadow: 0 0 8px rgba(0, 188, 212, 0.7); }
+#message p { font-size: 1.1em; color: #e0e0e0; margin-bottom: 5px; font-weight: 500; align-self: flex-start; width: 80%; max-width: 350px; padding-left: 5px; }
+
+/* Estilo para os Selects (Dropdowns) */
+#mode-select, #difficulty-select, #color-select {
+    padding: 12px; margin: 4px 0 20px 0; font-size: 1.1em;
+    background-color: #3c3c5c; color: #f0f0f0; border: 1px solid #00bcd4; 
+    border-radius: 10px; width: 80%; max-width: 350px; box-sizing: border-box;
+    appearance: menulist; text-align: left; text-align-last: left; cursor: pointer; transition: all 0.2s;
+}
+
+#mode-select:hover, #difficulty-select:hover, #color-select:hover {
+    border-color: #00ffff; box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+}
+
+#start-button {
+    background: linear-gradient(45deg, #00d4bc, #009688); color: white;
+    border: none; cursor: pointer; border-radius: 10px;
+    padding: 18px 35px; font-size: 1.3em; font-weight: bold; width: 80%; 
+    max-width: 350px; box-shadow: 0 5px 20px rgba(0, 212, 188, 0.4);
+    transition: all 0.2s ease-in-out; letter-spacing: 1px;
+}
+#start-button:hover {
+    box-shadow: 0 8px 25px rgba(0, 212, 188, 0.6); transform: translateY(-3px); 
+    background: linear-gradient(45deg, #009688, #00d4bc); 
+}
